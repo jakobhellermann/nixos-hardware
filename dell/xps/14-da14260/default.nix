@@ -20,6 +20,8 @@ in
     ./ir-camera.nix
     # Opt-in speaker voicing; see hardware.dell-xps-14-da14260.speakerTuning.
     ./speaker-tuning.nix
+    # See hardware.dell-xps-14-da14260.rgbCamera.
+    ./rgb-camera.nix
   ];
 
   # We need at least 7.0 to have a working mic
@@ -171,7 +173,7 @@ in
       # so the input pipeline fails to build and only the black splash is shown.
       # v4l2-relayd applies the caps (copied from the output appsrc below) to its
       # internal appsink instead.
-      input = "icamerasrc ! videoconvert ! videoscale ! videoflip method=rotate-180";
+      input = "icamerasrc antibanding-mode=${config.hardware.dell-xps-14-da14260.rgbCamera.antibanding} ! videoconvert ! videoscale ! videoflip method=rotate-180";
 
       # A leaky queue (drops old frames) + sync=false keep latency low so the
       # viewer sees the latest frame instead of a backlog; the -b 4 buffers in

@@ -522,7 +522,10 @@ width/height in the relay `output` caps if some consumer app struggles with 4K i
 RGB camera **working** end-to-end through the **hardware ISP**: 3840×2160 (4K) at ~28.6 fps,
 upright/mirrored, low-latency, properly colour-corrected (AIQ tuning), usable by any V4L2 app
 (cheese / Firefox / Chrome / conferencing). Requires allowing the unfree `ipu7-camera-bins`
-blobs (see above).
+blobs (see above). Stripes rolling through the image under mains-powered lamps can be reduced
+with `hardware.dell-xps-14-da14260.rgbCamera.antibanding = "50";` (or `"60"`). On a DA14260
+under office lighting this cut the 100 Hz band amplitude by about a third against `auto`, but
+did not remove it.
 
 Microphone **working** on kernel ≥ 7.0 (enforced as a `mkDefault` in the profile — see above).
 
